@@ -1,6 +1,6 @@
 import { Bot } from "grammy";
 import { handleKline } from "./handlers/kline.handler.js";
-import { geminiService } from "./services/gemini.service.js";
+import { newApiService } from "./services/new-api.service.js";
 import 'dotenv/config';
 
 const token = process.env.TELEGRAM_TOKEN || process.env.BOT_TOKEN;
@@ -45,7 +45,7 @@ bot.on("message:text", async (ctx) => {
 		await ctx.replyWithChatAction("typing");
 
 		// 2. Call your AI service
-		const reply = await geminiService.generateChatResponse(text);
+		const reply = await newApiService.generateChatResponse(text);
 
 		// 3. Edit the temporary message with the actual AI response
 		return ctx.api.editMessageText(
@@ -58,7 +58,7 @@ bot.on("message:text", async (ctx) => {
 
 	} catch (error) {
 		const errorMsg = error instanceof Error ? error.message : "Unknown error";
-		const formattedError = `❌ Gemini error: ${errorMsg}`;
+		const formattedError = `❌ New API error: ${errorMsg}`;
 
 		// If it failed *after* we sent the processing message, edit it to show the error
 		if (processingMsg) {

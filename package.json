@@ -10,9 +10,10 @@
   },
   "dependencies": {
     "@catalyst-team/poly-sdk": "file:deps/sdk1.0.2.tgz",
-    "@google/genai": "^1.39.0",
+    "@anthropic-ai/sdk": "^0.39.0",
     "dotenv": "^17.2.3",
-    "grammy": "^1.32.0"
+    "grammy": "^1.32.0",
+    "openai": "^5.20.0"
   },
   "devDependencies": {
     "@types/node": "^22.16.0",
